@@ -30,9 +30,13 @@ import { characterFiles } from '../data/characters';
 						</summary>
 						<div class="case-panel" id={panelId}>
 							<div class="case-panel-grid">
-								<div class="photo-placeholder" role="img" aria-label={`Marcador de foto para ${character.name}`} data-case-reveal>
+								<div class="photo-placeholder" data-case-reveal>
+									{character.photo.startsWith('/') ? (
+										<img class="case-photo" src={character.photo} alt={`Foto de ${character.name}`} loading="lazy" />
+									) : (
+										<span class="photo-label" role="img" aria-label={`Foto pendiente de ${character.name}`}>{character.photo}</span>
+									)}
 									<span class="photo-cross photo-cross--top" aria-hidden="true"></span>
-									<span class="photo-label">{character.photo}</span>
 									<span class="photo-cross photo-cross--bottom" aria-hidden="true"></span>
 								</div>
 								<div class="record-fields">
