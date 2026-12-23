@@ -1,8 +1,9 @@
 ---
 const comparisonImages = [
-	{ label: 'LOGO DE PRINCIPALITY', alt: 'Logo de Principality', src: '' },
-	{ label: 'LOGOTIPO ATRIBUIDO A BOYLOVERS', alt: 'Logotipo atribuido a Boylovers', src: '' },
+	{ label: 'LOGO DE PRINCIPALITY', alt: 'Logo de Principality', src: '/images/personajes/principality.png' },
+	{ label: 'LOGOTIPO ATRIBUIDO A BOYLOVERS', alt: 'Logotipo atribuido a Boylovers', src: '/images/personajes/boylover.png' },
 ];
+const postScreenshot = '/images/personajes/principalitypost.png';
 ---
 
 <section class="principality-section" id="caso-principality" aria-labelledby="principality-title">
@@ -11,7 +12,7 @@ const comparisonImages = [
 			<p class="principality-kicker"><span>04</span> / DOSSIER: ESPORTS ASTURIANOS</p>
 			<h2 class="principality-title" id="principality-title">Caso<br />Principality</h2>
 		</div>
-		<p class="principality-note">Un registro sobre el equipo, su identidad visual y su entorno competitivo, incluido bydaviiz.</p>
+		<p class="principality-note">Un registro sobre el equipo, su identidad visual y su entorno de pedofilia, incluido ByDaviiz.</p>
 	</div>
 
 	<div class="principality-dossier">
@@ -26,19 +27,19 @@ const comparisonImages = [
 				<p class="principality-label">01 — CONTEXTO</p>
 				<div>
 					<h3>Un equipo y su actividad pública.</h3>
-					<p>Este expediente reúne información pública sobre Principality, equipo asturiano de esports, y el contexto de bydaviiz. Los datos sobre integrantes y actividad se contrastarán con fuentes fiables.</p>
+					<p>Principality es un equipo de esports basado en Asturias, centrado, segun su pagina web, en League of Legends, Smash Bros, y sobre todo, simracing, donde entra ByDaviiz. ¿Como llegó ahi si ni es Asturiano ni es bueno? Quien sabe, pero aquí empieza lo turbio, tal vez tenga que ver con su relación con menores, que suele seguir en Instagram, y esto a Principality le pudo agradar.</p>
 				</div>
 			</article>
 			<article class="principality-record">
 				<p class="principality-label">02 — VERIFICACIÓN</p>
 				<div>
-					<h3>Una semejanza visual no demuestra una relación.</h3>
-					<p>La comparación entre logotipos o símbolos, por sí sola, no acredita afiliación ni conducta delictiva. Cualquier señalamiento requiere hechos verificables y fuentes independientes.</p>
+					<h3>Una semejanza visual que empeora todo.</h3>
+					<p>No hay que ser muy inteligente para darse cuenta que el logo de Principality tiene un gran parecido con un simbolo muy peculiar. La comunidad pedófila suele usar ciertos simbolos para identificarse entre sí, y el simbolo de "BoyLovers" (amantes de los niños) es sumamente parecido al de Principality. Una coincidencia? No creemos que lo sea. Despues de conocer que ByDaviiz suele seguir menores en su Instagram, no nos sorprendería que se uniera a un grupo pedófilo.</p>
 				</div>
 			</article>
 			<div class="principality-status">
 				<span>ESTADO DEL EXPEDIENTE</span>
-				<p>En documentación. Sin conclusiones mientras no haya información contrastada.</p>
+				<p>Abierto, pero podemos sacar conclusiones muy importantes, hay menciones a la pedofilia tanto en sus logos como con sus integrantes. Aquí no se salva nadie.</p>
 			</div>
 		</div>
 	</div>
@@ -47,9 +48,9 @@ const comparisonImages = [
 		<div class="principality-comparison-intro">
 			<div>
 				<p class="principality-kicker"><span>03</span> / COMPARATIVA VISUAL</p>
-				<h3 id="principality-comparison-title">Dos logotipos.<br />Una lectura gráfica.</h3>
+				<h3 id="principality-comparison-title">Dos logotipos.<br />Una relación innegable.</h3>
 			</div>
-			<p>La semejanza visual, por sí sola, no demuestra relación, afiliación ni conducta delictiva.</p>
+			<p>La semejanza visual, por sí sola, no demuestra relación, pero en este caso, es muy clara la referencia.</p>
 		</div>
 		<div class="principality-comparison-grid">
 			{comparisonImages.map((image) => (
@@ -66,6 +67,30 @@ const comparisonImages = [
 					</div>
 				</figure>
 			))}
+			<aside class="principality-comparison-note">
+				<span>NOTA DE ANÁLISIS</span>
+				<p>Esta comparación muchas veces nos parece increible, ¿cómo dejarían esto a la luz, así de reconocible?, no sabemos, pero al menos así podemos darnos cuenta de lo que pasa detrás de cámaras en las instalaciones de Principality, estamos trabajando en denunciar estos hechos.</p>
+			</aside>
 		</div>
+	</div>
+
+	<div class="principality-post" aria-labelledby="principality-post-title">
+		<div class="principality-post-intro">
+			<div>
+				<p class="principality-kicker"><span>04</span> / REGISTRO DE PUBLICACIÓN</p>
+				<h3 id="principality-post-title">Se mofan de la situación.</h3>
+			</div>
+			<p>Esta captura de la cuenta de Twitter de Principality muestra una burla sobre sus acusaciones de pedofilia rematada con una oferta de una pegatina. El tono burlesco hace que todo suene peor, saben que hay personas que sospechan sobre sus irregularidades.</p>
+		</div>
+		<figure class="principality-post-figure">
+			{postScreenshot ? (
+				<img src={postScreenshot} alt="Captura de una publicación atribuida a @Principality_es con una pregunta sobre pedofilia y una oferta de pegatina." loading="lazy" />
+			) : (
+				<div class="principality-post-placeholder" role="img" aria-label="Espacio pendiente para la captura de la publicación">
+					<span>CAPTURA PENDIENTE</span>
+				</div>
+			)}
+			<figcaption>Captura aportada; con fecha del 17 de Diciembre, respondiendo a un usuario que les increpaba.</figcaption>
+		</figure>
 	</div>
 </section>
