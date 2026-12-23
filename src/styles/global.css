@@ -658,6 +658,14 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 	overflow-wrap: anywhere;
 }
 
+.squad-description {
+	margin: 2px 0 0;
+	color: var(--paper-dim);
+	font-family: var(--mono);
+	font-size: 9px;
+	line-height: 1.4;
+}
+
 @media (max-width: 1000px) {
 	.squad-section { padding: 100px 6vw 120px; }
 	.squad-section::before { left: 6vw; }
