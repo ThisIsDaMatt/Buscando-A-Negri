@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import CaseFiles from '../components/CaseFiles.astro';
+import { characterFiles } from '../data/characters';
 ---
 
 <html lang="es">
@@ -68,7 +69,7 @@ import CaseFiles from '../components/CaseFiles.astro';
 						</a>
 					</div>
 					<div class="rail-right">
-						<span class="rail-count">01 <i>/</i> 06</span>
+						<span class="rail-count">01 <i>/</i> {String(characterFiles.length).padStart(2, '0')}</span>
 						<button class="secret-stamp" type="button" data-secret aria-label="Inspeccionar sello del expediente" aria-expanded="false">REVISADO</button>
 						<span class="secret-note" data-secret-note aria-live="polite"></span>
 					</div>

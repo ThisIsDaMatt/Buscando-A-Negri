@@ -49,4 +49,11 @@ export const characterFiles: CharacterFile[] = [
 		photo: '[FOTO]',
 		link: '[ENLACE]',
 	},
+	{
+		slug: 'bu',
+		name: 'Bú',
+		description: '[DESCRIPCIÓN DE BÚ]',
+		photo: '[FOTO]',
+		link: '[ENLACE]',
+	},
 ];
