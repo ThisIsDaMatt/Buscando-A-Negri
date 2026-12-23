@@ -581,21 +581,31 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 
 .squad-grid {
 	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 58px 30px;
-	max-width: 1160px;
+	grid-template-columns: minmax(0, 1fr);
+	max-width: 1080px;
 	margin: 0 auto;
+	border-top: 1px solid rgb(232 228 217 / 18%);
 }
 
-.squad-member { min-width: 0; text-align: center; }
+.squad-member {
+	display: grid;
+	min-width: 0;
+	grid-template-columns: 80px minmax(0, 1fr);
+	align-items: center;
+	gap: 25px;
+	padding: 22px 0;
+	border-bottom: 1px solid rgb(232 228 217 / 18%);
+}
+
+.squad-copy { min-width: 0; }
 
 .squad-avatar {
 	position: relative;
 	display: grid;
-	width: min(100%, 176px);
+	width: 80px;
 	aspect-ratio: 1;
 	place-items: center;
-	margin: 0 auto 17px;
+	margin: 0;
 	overflow: hidden;
 	border: 1px solid rgb(232 228 217 / 28%);
 	border-radius: 50%;
@@ -642,29 +652,38 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 .squad-cross { position: absolute; top: 16px; right: 17px; width: 4px; height: 4px; border: 1px solid var(--paper-dim); transform: rotate(45deg); }
 
 .squad-index {
-	margin: 0 0 8px;
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	margin: 0 0 7px;
 	color: var(--signal);
-	font-size: 8px;
+	font-size: 10px;
+}
+
+.squad-index::before {
+	width: 24px;
+	height: 1px;
+	background: currentColor;
+	content: '';
 }
 
 .squad-name {
-	min-height: 2.4em;
 	margin: 0;
 	font-family: var(--serif);
-	font-size: 1.45rem;
+	font-size: 1.9rem;
 	font-weight: 400;
-	line-height: 1.2;
+	line-height: 1.1;
 	letter-spacing: 0;
 	overflow-wrap: anywhere;
 }
 
 .squad-description {
-	margin: 0;
+	max-width: 72ch;
+	margin: 5px 0 0;
 	color: var(--paper-dim);
 	font-family: var(--mono);
-	font-size: 9px;
-	line-height: 1.4;
-	transform: translateY(-4px);
+	font-size: 12px;
+	line-height: 1.55;
 }
 
 @media (max-width: 1000px) {
@@ -672,8 +691,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 	.squad-section::before { left: 6vw; }
 	.squad-title { font-size: 5.6rem; }
 	.squad-intro { margin-bottom: 78px; }
-	.squad-grid { gap: 48px 22px; }
-	.squad-name { font-size: 1.25rem; }
+	.squad-member { gap: 22px; }
 }
 
 @media (max-width: 650px) {
@@ -683,15 +701,17 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 	.squad-kicker { margin-bottom: 20px; font-size: 9px; }
 	.squad-title { font-size: 4.1rem; line-height: 0.87; }
 	.squad-note { margin: 0; font-size: 9px; }
-	.squad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px 18px; }
-	.squad-avatar { width: min(100%, 148px); margin-bottom: 13px; }
-	.squad-name { font-size: 1.2rem; }
+	.squad-member { grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 18px 0; }
+	.squad-avatar { width: 64px; }
+	.squad-name { font-size: 1.5rem; }
+	.squad-description { font-size: 11px; }
 }
 
 @media (max-width: 380px) {
 	.squad-section { padding-right: 16px; padding-left: 16px; }
 	.squad-section::before { left: 16px; }
 	.squad-title { font-size: 3.7rem; }
-	.squad-grid { column-gap: 12px; }
-	.squad-name { font-size: 1.05rem; }
+	.squad-member { grid-template-columns: 56px minmax(0, 1fr); gap: 13px; }
+	.squad-avatar { width: 56px; }
+	.squad-name { font-size: 1.35rem; }
 }

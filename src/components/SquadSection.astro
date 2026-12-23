@@ -24,9 +24,11 @@ import { squadMembers } from '../data/squad';
 					)}
 					<span class="squad-cross" aria-hidden="true"></span>
 				</div>
-				<p class="squad-index">REGISTRO {String(index + 1).padStart(2, '0')}</p>
-				<h3 class="squad-name">{member.name}</h3>
-				<p class="squad-description">{member.description}</p>
+				<div class="squad-copy">
+					<p class="squad-index">REGISTRO {String(index + 1).padStart(2, '0')}</p>
+					<h3 class="squad-name">{member.name}</h3>
+					<p class="squad-description">{member.description}</p>
+				</div>
 			</article>
 		))}
 	</div>
