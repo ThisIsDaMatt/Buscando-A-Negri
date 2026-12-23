@@ -10,7 +10,7 @@ export const characterFiles: CharacterFile[] = [
 	{
 		slug: 'bydaviiz',
 		name: 'ByDaviiz',
-		description: '[DESCRIPCIÓN DE BYDAVIIz]',
+		description: 'Creador de contenido, piloto de simracing, CEO de ADR Design, miembro de Principality y más importante aún, 2928382 veces campeón del mundo de Fórmula 1',
 		photo: '/images/personajes/bydaviiz.jpeg',
 		link: '[ENLACE]',
 	},

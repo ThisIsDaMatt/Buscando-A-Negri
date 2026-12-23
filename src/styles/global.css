@@ -421,7 +421,10 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 .photo-placeholder {
 	position: relative;
 	display: grid;
-	min-height: 190px;
+	width: 100%;
+	min-height: 0;
+	aspect-ratio: 1;
+	align-self: start;
 	place-items: center;
 	overflow: hidden;
 	background:
@@ -493,7 +496,6 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 	.record-toggle { width: 23px; height: 23px; }
 	.case-panel { padding-bottom: 22px; }
 	.case-panel-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 15px; padding: 5px 0 0; }
-	.photo-placeholder { min-height: 150px; }
 	.field-label { font-size: 8px; }
 	.record-field p { margin-top: 13px; font-size: 1.2rem; overflow-wrap: anywhere; }
 }
@@ -505,7 +507,6 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 	.case-summary { grid-template-columns: 52px minmax(0, 1fr) 24px; gap: 8px; }
 	.record-name { font-size: 1.95rem; }
 	.case-panel-grid { grid-template-columns: 1fr; }
-	.photo-placeholder { min-height: 180px; }
 	.record-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 	.record-field { padding-bottom: 10px; }
 }
