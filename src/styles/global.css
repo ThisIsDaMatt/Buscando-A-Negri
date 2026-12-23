@@ -24,7 +24,14 @@ html {
 	min-width: 320px;
 	background: var(--ink);
 	scroll-behavior: smooth;
+	scrollbar-color: var(--signal) var(--ink);
+	scrollbar-width: thin;
 }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { border: 2px solid var(--ink); background: var(--signal); }
+::-webkit-scrollbar-thumb:hover { background: var(--paper); }
 
 body { margin: 0; min-width: 320px; }
 button, a { color: inherit; font: inherit; }
