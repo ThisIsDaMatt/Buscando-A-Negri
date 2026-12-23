@@ -1,0 +1,71 @@
+---
+const comparisonImages = [
+	{ label: 'LOGO DE PRINCIPALITY', alt: 'Logo de Principality', src: '' },
+	{ label: 'LOGOTIPO ATRIBUIDO A BOYLOVERS', alt: 'Logotipo atribuido a Boylovers', src: '' },
+];
+---
+
+<section class="principality-section" id="caso-principality" aria-labelledby="principality-title">
+	<div class="principality-intro">
+		<div>
+			<p class="principality-kicker"><span>04</span> / DOSSIER: ESPORTS ASTURIANOS</p>
+			<h2 class="principality-title" id="principality-title">Caso<br />Principality</h2>
+		</div>
+		<p class="principality-note">Un registro sobre el equipo, su identidad visual y su entorno competitivo, incluido bydaviiz.</p>
+	</div>
+
+	<div class="principality-dossier">
+		<div class="principality-index" aria-hidden="true">
+			<span>ARCHIVO</span>
+			<span>ESTADO / ABIERTO</span>
+			<span class="principality-mark"></span>
+		</div>
+
+		<div class="principality-records">
+			<article class="principality-record">
+				<p class="principality-label">01 — CONTEXTO</p>
+				<div>
+					<h3>Un equipo y su actividad pública.</h3>
+					<p>Este expediente reúne información pública sobre Principality, equipo asturiano de esports, y el contexto de bydaviiz. Los datos sobre integrantes y actividad se contrastarán con fuentes fiables.</p>
+				</div>
+			</article>
+			<article class="principality-record">
+				<p class="principality-label">02 — VERIFICACIÓN</p>
+				<div>
+					<h3>Una semejanza visual no demuestra una relación.</h3>
+					<p>La comparación entre logotipos o símbolos, por sí sola, no acredita afiliación ni conducta delictiva. Cualquier señalamiento requiere hechos verificables y fuentes independientes.</p>
+				</div>
+			</article>
+			<div class="principality-status">
+				<span>ESTADO DEL EXPEDIENTE</span>
+				<p>En documentación. Sin conclusiones mientras no haya información contrastada.</p>
+			</div>
+		</div>
+	</div>
+
+	<div class="principality-comparison" aria-labelledby="principality-comparison-title">
+		<div class="principality-comparison-intro">
+			<div>
+				<p class="principality-kicker"><span>03</span> / COMPARATIVA VISUAL</p>
+				<h3 id="principality-comparison-title">Dos logotipos.<br />Una lectura gráfica.</h3>
+			</div>
+			<p>La semejanza visual, por sí sola, no demuestra relación, afiliación ni conducta delictiva.</p>
+		</div>
+		<div class="principality-comparison-grid">
+			{comparisonImages.map((image) => (
+				<figure class="principality-comparison-item">
+					<figcaption>{image.label}</figcaption>
+					<div class="principality-image-frame">
+						{image.src ? (
+							<img src={image.src} alt={image.alt} loading="lazy" />
+						) : (
+							<div class="principality-image-placeholder" role="img" aria-label={`Espacio para ${image.alt}`}>
+								<span>IMAGEN PENDIENTE</span>
+							</div>
+						)}
+					</div>
+				</figure>
+			))}
+		</div>
+	</div>
+</section>
