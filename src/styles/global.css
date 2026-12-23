@@ -517,3 +517,172 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 	.record-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 	.record-field { padding-bottom: 10px; }
 }
+
+.squad-section {
+	position: relative;
+	padding: 120px 8vw 145px;
+	background: var(--ink-soft);
+	color: var(--paper);
+}
+
+.squad-section::before {
+	position: absolute;
+	top: 0;
+	left: 8vw;
+	width: 46px;
+	height: 2px;
+	background: var(--signal);
+	content: '';
+}
+
+.squad-intro {
+	display: grid;
+	grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.6fr);
+	align-items: end;
+	gap: 40px;
+	max-width: 1320px;
+	margin: 0 auto 92px;
+}
+
+.squad-kicker,
+.squad-note,
+.squad-index {
+	font-family: var(--mono);
+	font-size: 10px;
+	font-weight: 400;
+	letter-spacing: 0;
+}
+
+.squad-kicker {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 25px;
+	color: var(--paper-dim);
+}
+
+.squad-kicker span { color: var(--signal); }
+
+.squad-title {
+	margin: 0;
+	font-family: var(--serif);
+	font-size: 7rem;
+	font-weight: 400;
+	line-height: 0.82;
+	letter-spacing: 0;
+}
+
+.squad-note {
+	max-width: 280px;
+	margin: 0 0 6px auto;
+	color: var(--paper-dim);
+	line-height: 1.9;
+}
+
+.squad-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 58px 30px;
+	max-width: 1160px;
+	margin: 0 auto;
+}
+
+.squad-member { min-width: 0; text-align: center; }
+
+.squad-avatar {
+	position: relative;
+	display: grid;
+	width: min(100%, 176px);
+	aspect-ratio: 1;
+	place-items: center;
+	margin: 0 auto 17px;
+	overflow: hidden;
+	border: 1px solid rgb(232 228 217 / 28%);
+	border-radius: 50%;
+	background:
+		linear-gradient(90deg, transparent calc(50% - .5px), rgb(232 228 217 / 8%) 50%, transparent calc(50% + .5px)),
+		linear-gradient(transparent calc(50% - .5px), rgb(232 228 217 / 8%) 50%, transparent calc(50% + .5px)),
+	var(--ink);
+	color: var(--paper-dim);
+}
+
+.squad-photo {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border-radius: inherit;
+	object-fit: cover;
+}
+
+.squad-placeholder {
+	position: relative;
+	display: grid;
+	width: 100%;
+	height: 100%;
+	place-items: center;
+	border-radius: inherit;
+	font-family: var(--mono);
+	font-size: 9px;
+}
+
+.squad-placeholder::before,
+.squad-placeholder::after {
+	position: absolute;
+	width: 6px;
+	height: 6px;
+	border: 1px solid var(--signal);
+	content: '';
+	transform: rotate(45deg);
+}
+
+.squad-placeholder::before { top: 22px; left: 22px; }
+.squad-placeholder::after { right: 22px; bottom: 22px; }
+.squad-placeholder span { color: var(--signal); }
+.squad-cross { position: absolute; top: 16px; right: 17px; width: 4px; height: 4px; border: 1px solid var(--paper-dim); transform: rotate(45deg); }
+
+.squad-index {
+	margin: 0 0 8px;
+	color: var(--signal);
+	font-size: 8px;
+}
+
+.squad-name {
+	min-height: 2.4em;
+	margin: 0;
+	font-family: var(--serif);
+	font-size: 1.45rem;
+	font-weight: 400;
+	line-height: 1.2;
+	letter-spacing: 0;
+	overflow-wrap: anywhere;
+}
+
+@media (max-width: 1000px) {
+	.squad-section { padding: 100px 6vw 120px; }
+	.squad-section::before { left: 6vw; }
+	.squad-title { font-size: 5.6rem; }
+	.squad-intro { margin-bottom: 78px; }
+	.squad-grid { gap: 48px 22px; }
+	.squad-name { font-size: 1.25rem; }
+}
+
+@media (max-width: 650px) {
+	.squad-section { padding: 78px 22px 92px; }
+	.squad-section::before { left: 22px; }
+	.squad-intro { grid-template-columns: 1fr; gap: 26px; margin-bottom: 58px; }
+	.squad-kicker { margin-bottom: 20px; font-size: 9px; }
+	.squad-title { font-size: 4.1rem; line-height: 0.87; }
+	.squad-note { margin: 0; font-size: 9px; }
+	.squad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px 18px; }
+	.squad-avatar { width: min(100%, 148px); margin-bottom: 13px; }
+	.squad-name { font-size: 1.2rem; }
+}
+
+@media (max-width: 380px) {
+	.squad-section { padding-right: 16px; padding-left: 16px; }
+	.squad-section::before { left: 16px; }
+	.squad-title { font-size: 3.7rem; }
+	.squad-grid { column-gap: 12px; }
+	.squad-name { font-size: 1.05rem; }
+}

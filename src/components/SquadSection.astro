@@ -1,0 +1,32 @@
+---
+import { squadMembers } from '../data/squad';
+---
+
+<section class="squad-section" id="escuadristas" data-squad-section aria-labelledby="squad-title">
+	<div class="squad-intro" data-squad-reveal>
+		<div>
+			<p class="squad-kicker"><span>03</span> / ROL: TITO</p>
+			<h2 class="squad-title" id="squad-title">Los Escuadristas<br />de Bú</h2>
+		</div>
+		<p class="squad-note">Integrantes con el rol Tito<br />en el servidor de Buscando a Negri.</p>
+	</div>
+
+	<div class="squad-grid" role="list" aria-label="Escuadristas de Bú">
+		{ squadMembers.map((member, index) => (
+			<article class="squad-member" role="listitem" data-squad-reveal>
+				<div class="squad-avatar">
+					{member.photo.startsWith('/') ? (
+						<img class="squad-photo" src={member.photo} alt={`Foto de perfil de ${member.name}`} loading="lazy" />
+					) : (
+						<div class="squad-placeholder" role="img" aria-label={`Foto de perfil pendiente de ${member.name}`}>
+							<span>{member.photo}</span>
+						</div>
+					)}
+					<span class="squad-cross" aria-hidden="true"></span>
+				</div>
+				<p class="squad-index">REGISTRO {String(index + 1).padStart(2, '0')}</p>
+				<h3 class="squad-name">{member.name}</h3>
+			</article>
+		))}
+	</div>
+</section>
