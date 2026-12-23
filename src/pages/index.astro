@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import CaseFiles from '../components/CaseFiles.astro';
 ---
 
 <html lang="es">
@@ -61,6 +62,10 @@ import '../styles/global.css';
 							<span data-light-label>ACTIVAR RECORRIDO DE LUZ</span>
 						</button>
 						<span class="rail-hint">MUEVE EL CURSOR PARA INVESTIGAR</span>
+						<a class="rail-next" href="#expedientes">
+							<span>EXPEDIENTES</span>
+							<span class="rail-next-arrow" aria-hidden="true"></span>
+						</a>
 					</div>
 					<div class="rail-right">
 						<span class="rail-count">01 <i>/</i> 06</span>
@@ -69,16 +74,21 @@ import '../styles/global.css';
 					</div>
 				</footer>
 			</section>
+			<CaseFiles />
 		</main>
 
 		<script>
 			import { gsap } from 'gsap';
+			import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+			gsap.registerPlugin(ScrollTrigger);
 
 			const hero = document.querySelector<HTMLElement>('[data-hero]');
 			const lightToggle = document.querySelector<HTMLButtonElement>('[data-light-toggle]');
 			const lightLabel = document.querySelector<HTMLElement>('[data-light-label]');
 			const secret = document.querySelector<HTMLButtonElement>('[data-secret]');
 			const secretNote = document.querySelector<HTMLElement>('[data-secret-note]');
+			const filesSection = document.querySelector<HTMLElement>('[data-files-section]');
 			const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 			const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
 			let drift: gsap.core.Tween | undefined;
@@ -150,6 +160,43 @@ import '../styles/global.css';
 					if (secretNote) secretNote.textContent = secretOpened ? 'TAMPOCO AQUÍ.' : '';
 				});
 			}
+
+			if (filesSection && !reducedMotion.matches) {
+				const intro = filesSection.querySelector<HTMLElement>('[data-files-intro]');
+				if (intro) {
+					gsap.fromTo(intro, { y: 22, autoAlpha: 0 }, {
+						y: 0,
+						autoAlpha: 1,
+						duration: 0.8,
+						ease: 'power3.out',
+						scrollTrigger: {
+							trigger: filesSection,
+							start: 'top 72%',
+							once: true,
+						},
+					});
+				}
+			}
+
+			const caseRecords = Array.from(document.querySelectorAll<HTMLDetailsElement>('[data-case-record]'));
+			caseRecords.forEach((record) => {
+				record.addEventListener('toggle', () => {
+					if (!record.open) return;
+					caseRecords.forEach((otherRecord) => {
+						if (otherRecord !== record) otherRecord.open = false;
+					});
+					if (reducedMotion.matches) return;
+					const revealItems = record.querySelectorAll<HTMLElement>('[data-case-reveal]');
+					gsap.fromTo(revealItems, { y: 12, autoAlpha: 0 }, {
+						y: 0,
+						autoAlpha: 1,
+						duration: 0.46,
+						stagger: 0.07,
+						ease: 'power2.out',
+						overwrite: true,
+					});
+				});
+			});
 		</script>
 	</body>
 </html>

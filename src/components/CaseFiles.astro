@@ -1,0 +1,55 @@
+---
+import { characterFiles } from '../data/characters';
+---
+
+<section class="files-section" id="expedientes" data-files-section aria-labelledby="files-title">
+	<div class="files-intro" data-files-intro>
+		<div>
+			<p class="files-kicker"><span>02</span> / ÍNDICE DE PERSONAS</p>
+			<h2 class="files-title" id="files-title">Los nombres<br />en el archivo.</h2>
+		</div>
+		<p class="files-note">Los registros siguen abiertos.<br />Cada expediente espera su información confirmada.</p>
+	</div>
+
+	<div class="file-register">
+		<aside class="register-index" aria-hidden="true">
+			<span>ÍNDICE</span>
+			<span>01 — 06</span>
+			<span class="register-mark"></span>
+		</aside>
+
+		<div class="case-list">
+			{characterFiles.map((character, index) => {
+				const panelId = `case-panel-${character.slug}`;
+				return (
+					<details class="case-record" data-case-record>
+						<summary class="case-summary" aria-controls={panelId}>
+							<span class="record-number">REGISTRO {String(index + 1).padStart(2, '0')}</span>
+							<span class="record-name">{character.name}</span>
+							<span class="record-toggle" aria-hidden="true"></span>
+						</summary>
+						<div class="case-panel" id={panelId}>
+							<div class="case-panel-grid">
+								<div class="photo-placeholder" role="img" aria-label={`Marcador de foto para ${character.name}`} data-case-reveal>
+									<span class="photo-cross photo-cross--top" aria-hidden="true"></span>
+									<span class="photo-label">{character.photo}</span>
+									<span class="photo-cross photo-cross--bottom" aria-hidden="true"></span>
+								</div>
+								<div class="record-fields">
+									<div class="record-field" data-case-reveal>
+										<span class="field-label">DESCRIPCIÓN</span>
+										<p>{character.description}</p>
+									</div>
+									<div class="record-field record-field--link" data-case-reveal>
+										<span class="field-label">REFERENCIA</span>
+										<p>{character.link}</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</details>
+				);
+			})}
+		</div>
+	</div>
+</section>
