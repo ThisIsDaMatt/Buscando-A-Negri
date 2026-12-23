@@ -659,11 +659,12 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 }
 
 .squad-description {
-	margin: 2px 0 0;
+	margin: 0;
 	color: var(--paper-dim);
 	font-family: var(--mono);
 	font-size: 9px;
 	line-height: 1.4;
+	transform: translateY(-4px);
 }
 
 @media (max-width: 1000px) {
