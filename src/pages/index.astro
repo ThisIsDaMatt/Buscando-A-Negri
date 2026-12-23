@@ -1,0 +1,155 @@
+---
+import '../styles/global.css';
+---
+
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#171817" />
+		<meta name="description" content="Un expediente abierto. Una búsqueda que todavía no termina." />
+		<title>Buscando A Negri — Expediente abierto</title>
+	</head>
+	<body>
+		<main>
+			<section class="hero" data-hero aria-labelledby="hero-title">
+				<div class="hero-grain" aria-hidden="true"></div>
+				<div class="under-light" aria-hidden="true">
+					<div class="radar-ring radar-ring--one"></div>
+					<div class="radar-ring radar-ring--two"></div>
+					<span class="crosshair crosshair--one"></span>
+					<span class="crosshair crosshair--two"></span>
+					<p class="hidden-note">[PISTA OCULTA]</p>
+					<p class="hidden-coordinates">UBICACIÓN: [POR CONFIRMAR]</p>
+				</div>
+				<div class="spotlight" aria-hidden="true"></div>
+
+				<header class="masthead">
+					<a class="wordmark" href="#inicio" aria-label="Buscando A Negri, inicio">
+						<span class="wordmark-mark" aria-hidden="true">B/N</span>
+						<span>ARCHIVO DE LA COMUNIDAD</span>
+					</a>
+					<div class="case-status" aria-label="Estado del expediente: abierto">
+						<span class="status-light" aria-hidden="true"></span>
+						<span>EXPEDIENTE ABIERTO</span>
+					</div>
+				</header>
+
+				<div class="hero-copy" id="inicio">
+					<p class="eyebrow enter-item"><span>ARCHIVO</span> N.º [PENDIENTE] <i aria-hidden="true"></i> CASO SIN RESOLVER</p>
+					<h1 class="hero-title" id="hero-title">
+						<span class="title-line enter-item">BUSCANDO</span>
+						<span class="title-line title-line--second enter-item"><span class="title-a">A</span> NEGRI<span class="title-period">.</span></span>
+					</h1>
+					<div class="hero-footnote enter-item">
+						<span class="footnote-rule" aria-hidden="true"></span>
+						<p>Una búsqueda colectiva.<br /><span>El expediente sigue abierto.</span></p>
+					</div>
+				</div>
+
+				<div class="hero-index" aria-hidden="true">
+					<span>REGISTRO VISUAL</span>
+					<span>[COORDENADAS PENDIENTES]</span>
+				</div>
+
+				<footer class="hero-rail">
+					<div class="rail-left">
+						<button class="light-control" type="button" data-light-toggle aria-pressed="false">
+							<span class="control-icon" aria-hidden="true"></span>
+							<span data-light-label>ACTIVAR RECORRIDO DE LUZ</span>
+						</button>
+						<span class="rail-hint">MUEVE EL CURSOR PARA INVESTIGAR</span>
+					</div>
+					<div class="rail-right">
+						<span class="rail-count">01 <i>/</i> 06</span>
+						<button class="secret-stamp" type="button" data-secret aria-label="Inspeccionar sello del expediente" aria-expanded="false">REVISADO</button>
+						<span class="secret-note" data-secret-note aria-live="polite"></span>
+					</div>
+				</footer>
+			</section>
+		</main>
+
+		<script>
+			import { gsap } from 'gsap';
+
+			const hero = document.querySelector<HTMLElement>('[data-hero]');
+			const lightToggle = document.querySelector<HTMLButtonElement>('[data-light-toggle]');
+			const lightLabel = document.querySelector<HTMLElement>('[data-light-label]');
+			const secret = document.querySelector<HTMLButtonElement>('[data-secret]');
+			const secretNote = document.querySelector<HTMLElement>('[data-secret-note]');
+			const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+			const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+			let drift: gsap.core.Tween | undefined;
+			let secretOpened = false;
+
+			if (hero) {
+				if (!reducedMotion.matches) {
+					gsap.fromTo('.enter-item', { y: 18 }, {
+						y: 0,
+						duration: 1.05,
+						stagger: 0.12,
+						delay: 0.18,
+						ease: 'power3.out',
+					});
+				}
+
+				const setLight = (x: number, y: number) => {
+					hero.style.setProperty('--light-x', `${x}%`);
+					hero.style.setProperty('--light-y', `${y}%`);
+				};
+
+				const stopDrift = () => {
+					drift?.kill();
+					drift = undefined;
+					lightToggle?.setAttribute('aria-pressed', 'false');
+					if (lightLabel) lightLabel.textContent = 'ACTIVAR RECORRIDO DE LUZ';
+				};
+
+				const startDrift = () => {
+					if (reducedMotion.matches) return;
+					const point = { x: 64, y: 30 };
+					lightToggle?.setAttribute('aria-pressed', 'true');
+					if (lightLabel) lightLabel.textContent = 'DETENER RECORRIDO DE LUZ';
+					drift = gsap.to(point, {
+						x: 31,
+						y: 76,
+						duration: 9,
+						ease: 'sine.inOut',
+						repeat: -1,
+						yoyo: true,
+						onUpdate: () => setLight(point.x, point.y),
+					});
+				};
+
+				hero.addEventListener('pointermove', (event) => {
+					if (event.pointerType === 'touch') stopDrift();
+					const bounds = hero.getBoundingClientRect();
+					setLight(((event.clientX - bounds.left) / bounds.width) * 100, ((event.clientY - bounds.top) / bounds.height) * 100);
+				});
+
+				hero.addEventListener('pointerdown', (event) => {
+					if (event.pointerType !== 'mouse') {
+						stopDrift();
+						const bounds = hero.getBoundingClientRect();
+						setLight(((event.clientX - bounds.left) / bounds.width) * 100, ((event.clientY - bounds.top) / bounds.height) * 100);
+					}
+				});
+
+				lightToggle?.addEventListener('click', () => {
+					if (drift) stopDrift();
+					else startDrift();
+				});
+
+				if (coarsePointer && !reducedMotion.matches) startDrift();
+
+				secret?.addEventListener('click', () => {
+					secretOpened = !secretOpened;
+					secret.setAttribute('aria-expanded', String(secretOpened));
+					if (secretNote) secretNote.textContent = secretOpened ? 'TAMPOCO AQUÍ.' : '';
+				});
+			}
+		</script>
+	</body>
+</html>
