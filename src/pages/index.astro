@@ -3,7 +3,9 @@ import '../styles/global.css';
 import CaseFiles from '../components/CaseFiles.astro';
 import SquadSection from '../components/SquadSection.astro';
 import PrincipalitySection from '../components/PrincipalitySection.astro';
-import { characterFiles } from '../data/characters';
+import { Image } from 'astro:assets';
+import negri from '../assets/personajes/negri.png';
+const discord = 'https://discord.gg/SMW9beF7BG';
 ---
 
 <html lang="es">
@@ -13,159 +15,153 @@ import { characterFiles } from '../data/characters';
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="theme-color" content="#171817" />
-		<meta name="description" content="Un expediente abierto. Una búsqueda que todavía no termina." />
+		<meta name="description" content="La historia del DRS de Spa, los personajes de ByDaviiz y las bromas del Discord de Bú. Abre el expediente de Negri." />
 		<title>Buscando A Negri — Expediente abierto</title>
 	</head>
 	<body>
 		<main>
-			<section class="hero" data-hero aria-labelledby="hero-title">
-				<div class="hero-grain" aria-hidden="true"></div>
+			<section class="hero" id="inicio" data-hero aria-labelledby="hero-title">
 				<div class="under-light" aria-hidden="true">
-					<div class="radar-ring radar-ring--one"></div>
-					<div class="radar-ring radar-ring--two"></div>
-					<span class="crosshair crosshair--one"></span>
-					<span class="crosshair crosshair--two"></span>
-					<p class="hidden-note">[PISTA OCULTA]</p>
-					<p class="hidden-coordinates">UBICACIÓN: [POR CONFIRMAR]</p>
+					<div class="radar-ring"></div>
+					<p class="hidden-note">SPA • +30.000 S</p>
+					<p class="hidden-coordinates">DRS NO DISPONIBLE</p>
 				</div>
-				<div class="spotlight" aria-hidden="true"></div>
-
+				<div class="hero-grain" aria-hidden="true"></div>
 				<header class="masthead">
-					<a class="wordmark" href="#inicio" aria-label="Buscando A Negri, inicio">
-						<span class="wordmark-mark" aria-hidden="true">B/N</span>
-						<span>ARCHIVO DE LA COMUNIDAD</span>
+					<a class="wordmark" href="#inicio" aria-label="Buscando a Negri, inicio">
+						<img src="/favicon.svg" alt="" width="36" height="36" />
+						Archivo de la comunidad
 					</a>
-					<div class="case-status" aria-label="Estado del expediente: abierto">
-						<span class="status-light" aria-hidden="true"></span>
-						<span>EXPEDIENTE ABIERTO</span>
-					</div>
+					<nav aria-label="Secciones del archivo">
+						<a href="#expedientes">Expedientes</a>
+						<a href="#escuadristas">Escuadristas</a>
+						<a href="#caso-principality">Principality</a>
+					</nav>
+					<span class="case-status">Expediente abierto</span>
 				</header>
 
-				<div class="hero-copy" id="inicio">
-					<p class="eyebrow enter-item"><span>ARCHIVO</span> N.º [PENDIENTE] <i aria-hidden="true"></i> CASO SIN RESOLVER</p>
-					<h1 class="hero-title" id="hero-title">
-						<span class="title-line enter-item">BUSCANDO</span>
-						<span class="title-line title-line--second enter-item"><span class="title-a">A</span> NEGRI<span class="title-period">.</span></span>
-					</h1>
-					<div class="hero-footnote enter-item">
-						<span class="footnote-rule" aria-hidden="true"></span>
-						<p>Una búsqueda colectiva.<br /><span>El expediente sigue abierto.</span></p>
+				<div class="hero-content">
+					<div class="hero-copy">
+						<p class="eyebrow enter-item">Caso N.º 01 <i aria-hidden="true"></i> Spa-Francorchamps</p>
+						<h1 class="hero-title" id="hero-title">
+							<span class="title-line enter-item">BUSCANDO</span>
+							<span class="title-line title-line--second enter-item"><span>A</span> NEGRI<span>.</span></span>
+						</h1>
+					</div>
+					<a class="evidence" href="#ficha-negri" aria-label="Abrir el expediente de Negri">
+						<div class="print">
+							<Image src={negri} width={720} widths={[360, 720]} sizes="(max-width: 720px) 44vw, 28vw" alt="" priority />
+							<svg aria-hidden="true" viewBox="0 0 300 300" fill="none" stroke="currentColor" stroke-linecap="round">
+								<path d="M164 11C117-13 45 17 54 72S103 140 147 126C203 108 205 29 157 9C116-9 62 17 53 55" stroke-width="2.7"/>
+								<path d="M149 9C95-3 52 32 59 75C71 146 176 141 187 72M168 124Q184 143 216 151M181 126L166 121L169 137" stroke-width="1.6"/>
+								<path d="M225 137C228 116 253 119 251 134C250 144 235 144 234 154M232 163L231 165" stroke-width="4"/>
+							</svg>
+						</div>
+						<span class="print-caption">Fig. 01 / Negri <span aria-hidden="true">↗</span></span>
+					</a>
+					<div class="hero-actions enter-item">
+						<p>ByDaviiz pidió DRS a 30 segundos de distancia. Negri no se lo dio. El Discord de Bú sigue buscándolo.</p>
+						<div class="action-links">
+							<a class="server-join" href={discord} target="_blank" rel="noopener noreferrer">
+								<svg aria-hidden="true" width="21" height="17" viewBox="0 0 24 19" fill="currentColor">
+									<path d="M5 2 9 .7l.7 1.5a16 16 0 0 1 4.6 0L15 .7 19 2c3.1 4 4.2 8.1 4.1 12.5-1.8 1.6-3.6 2.5-5.6 3.2L16 15.5l2.1-1.1-.5-.5a13 13 0 0 1-11.2 0l-.5.5L8 15.5l-1.5 2.2a17 17 0 0 1-5.6-3.2C.8 10.1 1.9 6 5 2Zm3 10.2c2.7 0 2.7-4.8 0-4.8s-2.7 4.8 0 4.8Zm8 0c2.7 0 2.7-4.8 0-4.8s-2.7 4.8 0 4.8Z" fill-rule="evenodd"/>
+								</svg>
+								Unirse al Discord
+							</a>
+							<a class="rail-next" href="#expedientes">Ver expedientes <span aria-hidden="true">↓</span></a>
+						</div>
 					</div>
 				</div>
-
-				<div class="hero-index" aria-hidden="true">
-					<span>REGISTRO VISUAL</span>
-					<span>[COORDENADAS PENDIENTES]</span>
-				</div>
-
 				<footer class="hero-rail">
-					<div class="rail-left">
-						<button class="light-control" type="button" data-light-toggle aria-pressed="false">
-							<span class="control-icon" aria-hidden="true"></span>
-							<span data-light-label>ACTIVAR RECORRIDO DE LUZ</span>
-						</button>
-						<span class="rail-hint">MUEVE EL CURSOR PARA INVESTIGAR</span>
-						<a class="rail-next" href="#expedientes">
-							<span>EXPEDIENTES</span>
-							<span class="rail-next-arrow" aria-hidden="true"></span>
-						</a>
-					</div>
-					<div class="rail-right">
-						<span class="rail-count">01 <i>/</i> {String(characterFiles.length).padStart(2, '0')}</span>
-						<button class="secret-stamp" type="button" data-secret aria-label="Inspeccionar sello del expediente" aria-expanded="false">REVISADO</button>
-						<span class="secret-note" data-secret-note aria-live="polite"></span>
-					</div>
+					<button class="light-control" type="button" data-light-toggle hidden>
+						<span class="control-icon" aria-hidden="true"></span>
+						<span data-light-label>Activar recorrido de luz</span>
+					</button>
+					<span class="rail-hint">Mueve el cursor para buscar pistas</span>
+					<button class="secret-stamp" type="button" data-secret aria-expanded="false" aria-controls="nota" hidden>Revisado</button>
+					<span class="secret-note" id="nota" aria-live="polite"></span>
 				</footer>
 			</section>
 			<CaseFiles />
 			<SquadSection />
 			<PrincipalitySection />
 		</main>
-
+		<footer class="site-footer">
+			<a href="#inicio">Volver al inicio ↑</a>
+			<a href={discord} target="_blank" rel="noopener noreferrer">Unirse al Discord ↗</a>
+		</footer>
 		<script>
 			import { gsap } from 'gsap';
 			import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 			gsap.registerPlugin(ScrollTrigger);
 
-			const hero = document.querySelector<HTMLElement>('[data-hero]');
-			const lightToggle = document.querySelector<HTMLButtonElement>('[data-light-toggle]');
-			const lightLabel = document.querySelector<HTMLElement>('[data-light-label]');
-			const secret = document.querySelector<HTMLButtonElement>('[data-secret]');
-			const secretNote = document.querySelector<HTMLElement>('[data-secret-note]');
+			const hero = document.querySelector<HTMLElement>('[data-hero]')!;
+			const lightToggle = hero.querySelector<HTMLButtonElement>('[data-light-toggle]')!;
+			const lightLabel = hero.querySelector<HTMLElement>('[data-light-label]')!;
+			const secret = hero.querySelector<HTMLButtonElement>('[data-secret]')!;
+			const secretNote = document.getElementById('nota')!;
 			const filesSection = document.querySelector<HTMLElement>('[data-files-section]');
 			const squadSection = document.querySelector<HTMLElement>('[data-squad-section]');
 			const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-			const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
 			let drift: gsap.core.Tween | undefined;
-			let secretOpened = false;
 
-			if (hero) {
-				if (!reducedMotion.matches) {
-					gsap.fromTo('.enter-item', { y: 18 }, {
-						y: 0,
-						duration: 1.05,
-						stagger: 0.12,
-						delay: 0.18,
-						ease: 'power3.out',
-					});
-				}
+			if (!reducedMotion.matches) {
+				gsap.from('.enter-item', { y: 18, duration: 0.85, stagger: 0.09, ease: 'power3.out' });
+			}
 
-				const setLight = (x: number, y: number) => {
-					hero.style.setProperty('--light-x', `${x}%`);
-					hero.style.setProperty('--light-y', `${y}%`);
-				};
+			const setLight = (x: number, y: number) => {
+				hero.style.setProperty('--light-x', x + '%');
+				hero.style.setProperty('--light-y', y + '%');
+			};
 
-				const stopDrift = () => {
-					drift?.kill();
-					drift = undefined;
-					lightToggle?.setAttribute('aria-pressed', 'false');
-					if (lightLabel) lightLabel.textContent = 'ACTIVAR RECORRIDO DE LUZ';
-				};
+			function stopDrift() {
+				drift?.kill();
+				drift = undefined;
+				lightLabel.textContent = 'Activar recorrido de luz';
+				lightToggle.hidden = reducedMotion.matches;
+			}
 
-				const startDrift = () => {
-					if (reducedMotion.matches) return;
-					const point = { x: 64, y: 30 };
-					lightToggle?.setAttribute('aria-pressed', 'true');
-					if (lightLabel) lightLabel.textContent = 'DETENER RECORRIDO DE LUZ';
-					drift = gsap.to(point, {
-						x: 31,
-						y: 76,
-						duration: 9,
-						ease: 'sine.inOut',
-						repeat: -1,
-						yoyo: true,
-						onUpdate: () => setLight(point.x, point.y),
-					});
-				};
-
-				hero.addEventListener('pointermove', (event) => {
-					if (event.pointerType === 'touch') stopDrift();
-					const bounds = hero.getBoundingClientRect();
-					setLight(((event.clientX - bounds.left) / bounds.width) * 100, ((event.clientY - bounds.top) / bounds.height) * 100);
-				});
-
-				hero.addEventListener('pointerdown', (event) => {
-					if (event.pointerType !== 'mouse') {
-						stopDrift();
-						const bounds = hero.getBoundingClientRect();
-						setLight(((event.clientX - bounds.left) / bounds.width) * 100, ((event.clientY - bounds.top) / bounds.height) * 100);
-					}
-				});
-
-				lightToggle?.addEventListener('click', () => {
-					if (drift) stopDrift();
-					else startDrift();
-				});
-
-				if (coarsePointer && !reducedMotion.matches) startDrift();
-
-				secret?.addEventListener('click', () => {
-					secretOpened = !secretOpened;
-					secret.setAttribute('aria-expanded', String(secretOpened));
-					if (secretNote) secretNote.textContent = secretOpened ? 'TAMPOCO AQUÍ.' : '';
+			function startDrift() {
+				if (reducedMotion.matches) return;
+				const narrow = window.matchMedia('(max-width: 720px)').matches;
+				const point = narrow ? { x: 88, y: 45 } : { x: 74, y: 18 };
+				lightLabel.textContent = 'Detener recorrido de luz';
+				drift = gsap.to(point, {
+					x: narrow ? 12 : 52, y: narrow ? 55 : 83, duration: 6, ease: 'sine.inOut', repeat: -1, yoyo: true,
+					onUpdate: () => setLight(point.x, point.y),
 				});
 			}
+
+			function followPointer(event: PointerEvent) {
+				if ((event.target as Element).closest('a, button')) return;
+				if (event.pointerType === 'touch' && drift) stopDrift();
+				if (drift) return;
+				const bounds = hero.getBoundingClientRect();
+				setLight(((event.clientX - bounds.left) / bounds.width) * 100, ((event.clientY - bounds.top) / bounds.height) * 100);
+			}
+
+			hero.addEventListener('pointermove', followPointer);
+			hero.addEventListener('pointerdown', followPointer);
+			lightToggle.addEventListener('click', () => drift ? stopDrift() : startDrift());
+			reducedMotion.addEventListener('change', stopDrift);
+			lightToggle.hidden = reducedMotion.matches;
+			secret.hidden = false;
+			secret.addEventListener('click', () => {
+				const open = secret.getAttribute('aria-expanded') !== 'true';
+				secret.setAttribute('aria-expanded', String(open));
+				secretNote.textContent = open ? 'Tampoco aquí.' : '';
+			});
+
+			function openLinkedFile() {
+				const record = document.getElementById(location.hash.slice(1));
+				if (!(record instanceof HTMLDetailsElement)) return;
+				record.open = true;
+				record.querySelector('summary')?.focus({ preventScroll: true });
+				record.scrollIntoView({ block: 'start' });
+			}
+			openLinkedFile();
+			window.addEventListener('hashchange', openLinkedFile);
 
 			if (filesSection && !reducedMotion.matches) {
 				const intro = filesSection.querySelector<HTMLElement>('[data-files-intro]');
@@ -202,10 +198,13 @@ import { characterFiles } from '../data/characters';
 			const caseRecords = Array.from(document.querySelectorAll<HTMLDetailsElement>('[data-case-record]'));
 			caseRecords.forEach((record) => {
 				record.addEventListener('toggle', () => {
-					if (!record.open) return;
-					caseRecords.forEach((otherRecord) => {
-						if (otherRecord !== record) otherRecord.open = false;
-					});
+					if (!record.open) {
+						if (location.hash === '#' + record.id) {
+							history.replaceState(history.state, '', location.pathname + location.search);
+						}
+						return;
+					}
+					history.replaceState(history.state, '', '#' + record.id);
 					if (reducedMotion.matches) return;
 					const revealItems = record.querySelectorAll<HTMLElement>('[data-case-reveal]');
 					gsap.fromTo(revealItems, { y: 12, autoAlpha: 0 }, {

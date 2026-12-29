@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { characterFiles } from '../data/characters';
 ---
 
@@ -8,7 +9,7 @@ import { characterFiles } from '../data/characters';
 			<p class="files-kicker"><span>02</span> / ÍNDICE DE PERSONAS</p>
 			<h2 class="files-title" id="files-title">Los nombres<br />en el archivo.</h2>
 		</div>
-		<p class="files-note">Los registros siguen abiertos.<br />Cada expediente espera su información confirmada.</p>
+		<p class="files-note">¿Quién es quién en el Discord de Bú? Abre una ficha para leer la versión del servidor. Aquí se exagera hasta el número de campeonatos.</p>
 	</div>
 
 	<div class="file-register">
@@ -22,7 +23,7 @@ import { characterFiles } from '../data/characters';
 			{characterFiles.map((character, index) => {
 				const panelId = `case-panel-${character.slug}`;
 				return (
-					<details class="case-record" data-case-record>
+					<details id={`ficha-${character.slug}`} name="personajes" class="case-record" data-case-record>
 						<summary class="case-summary" aria-controls={panelId}>
 							<span class="record-number">REGISTRO {String(index + 1).padStart(2, '0')}</span>
 							<span class="record-name">{character.name}</span>
@@ -31,11 +32,7 @@ import { characterFiles } from '../data/characters';
 						<div class="case-panel" id={panelId}>
 							<div class="case-panel-grid">
 								<div class="photo-placeholder" data-case-reveal>
-									{character.photo.startsWith('/') ? (
-										<img class="case-photo" src={character.photo} alt={`Foto de ${character.name}`} loading="lazy" />
-									) : (
-										<span class="photo-label" role="img" aria-label={`Foto pendiente de ${character.name}`}>{character.photo}</span>
-									)}
+									<Image class="case-photo" src={character.photo} alt={`Foto de ${character.name}`} width={Math.min(480, character.photo.width)} />
 									<span class="photo-cross photo-cross--top" aria-hidden="true"></span>
 									<span class="photo-cross photo-cross--bottom" aria-hidden="true"></span>
 								</div>
@@ -44,10 +41,12 @@ import { characterFiles } from '../data/characters';
 										<span class="field-label">DESCRIPCIÓN</span>
 										<p>{character.description}</p>
 									</div>
-									<div class="record-field record-field--link" data-case-reveal>
-										<span class="field-label">{character.slug === 'negri' || character.slug === 'jenny' ? 'Estado' : 'REFERENCIA'}</span>
-										<p>{character.link}</p>
-									</div>
+									{character.link && (
+										<a class="record-link" href={character.link} target="_blank" rel="noopener noreferrer">
+											Ver en {new URL(character.link).hostname === 'x.com' ? 'X' : 'Twitch'} <span aria-hidden="true">↗</span>
+										</a>
+									)}
+									{character.status && <p class="record-status">Estado · {character.status}</p>}
 								</div>
 							</div>
 						</div>

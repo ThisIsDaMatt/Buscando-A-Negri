@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { squadMembers } from '../data/squad';
 ---
 
@@ -15,19 +16,13 @@ import { squadMembers } from '../data/squad';
 		{ squadMembers.map((member, index) => (
 			<article class="squad-member" role="listitem" data-squad-reveal>
 				<div class="squad-avatar">
-					{member.photo.startsWith('/') ? (
-						<img class="squad-photo" src={member.photo} alt={`Foto de perfil de ${member.name}`} loading="lazy" />
-					) : (
-						<div class="squad-placeholder" role="img" aria-label={`Foto de perfil pendiente de ${member.name}`}>
-							<span>{member.photo}</span>
-						</div>
-					)}
+					<Image class="squad-photo" src={member.photo} alt="" width={160} />
 					<span class="squad-cross" aria-hidden="true"></span>
 				</div>
 				<div class="squad-copy">
 					<p class="squad-index">REGISTRO {String(index + 1).padStart(2, '0')}</p>
 					<h3 class="squad-name">{member.name}</h3>
-					<p class="squad-description">{member.description}</p>
+					{member.description && <p class="squad-description">{member.description}</p>}
 				</div>
 			</article>
 		))}

@@ -9,10 +9,10 @@ const postScreenshot = '/images/personajes/principalitypost.png';
 <section class="principality-section" id="caso-principality" aria-labelledby="principality-title">
 	<div class="principality-intro">
 		<div>
-			<p class="principality-kicker"><span>04</span> / DOSSIER: ESPORTS ASTURIANOS</p>
+			<p class="principality-kicker"><span>04</span> / DOSIER DE ESPORTS</p>
 			<h2 class="principality-title" id="principality-title">Caso<br />Principality</h2>
 		</div>
-		<p class="principality-note">Un registro sobre el equipo, su identidad visual y su entorno de pedofilia, incluido ByDaviiz.</p>
+		<p class="principality-note">Del simracing al debate sobre un logo. Así llegó Principality al chat del servidor.</p>
 	</div>
 
 	<div class="principality-dossier">
@@ -26,20 +26,20 @@ const postScreenshot = '/images/personajes/principalitypost.png';
 			<article class="principality-record">
 				<p class="principality-label">01 — CONTEXTO</p>
 				<div>
-					<h3>Un equipo y su actividad pública.</h3>
-					<p>Principality es un equipo de esports basado en Asturias, centrado, segun su pagina web, en League of Legends, Smash Bros, y sobre todo, simracing, donde entra ByDaviiz. ¿Como llegó ahi si ni es Asturiano ni es bueno? Quien sabe, pero aquí empieza lo turbio, tal vez tenga que ver con su relación con menores, que suele seguir en Instagram, y esto a Principality le pudo agradar.</p>
+					<h3>¿Qué tiene que ver esto con Spa?</h3>
+					<p>Si has llegado buscando a Negri, te has desviado un poco. El hilo que nos lleva hasta Principality, un equipo asturiano de esports, es ByDaviiz y su faceta de piloto de simracing.</p>
 				</div>
 			</article>
 			<article class="principality-record">
-				<p class="principality-label">02 — VERIFICACIÓN</p>
+				<p class="principality-label">02 — EL DEBATE</p>
 				<div>
-					<h3>Una semejanza visual que empeora todo.</h3>
-					<p>No hay que ser muy inteligente para darse cuenta que el logo de Principality tiene un gran parecido con un simbolo muy peculiar. La comunidad pedófila suele usar ciertos simbolos para identificarse entre sí, y el simbolo de "BoyLovers" (amantes de los niños) es sumamente parecido al de Principality. Una coincidencia? No creemos que lo sea. Despues de conocer que ByDaviiz suele seguir menores en su Instagram, no nos sorprendería que se uniera a un grupo pedófilo.</p>
+					<h3>El chat se fijó en el escudo.</h3>
+					<p>En el servidor compararon el emblema del equipo con un símbolo atribuido a BoyLovers. La discusión pasó del parecido entre los dibujos a acusaciones de pedofilia contra el equipo y sus integrantes.</p>
 				</div>
 			</article>
 			<div class="principality-status">
 				<span>ESTADO DEL EXPEDIENTE</span>
-				<p>Abierto, pero podemos sacar conclusiones muy importantes, hay menciones a la pedofilia tanto en sus logos como con sus integrantes. Aquí no se salva nadie.</p>
+				<p>Ni la comparación de los símbolos ni la captura que aparece más abajo respaldan esas acusaciones.</p>
 			</div>
 		</div>
 	</div>
@@ -48,49 +48,37 @@ const postScreenshot = '/images/personajes/principalitypost.png';
 		<div class="principality-comparison-intro">
 			<div>
 				<p class="principality-kicker"><span>03</span> / COMPARATIVA VISUAL</p>
-				<h3 id="principality-comparison-title">Dos logotipos.<br />Una relación innegable.</h3>
+				<h3 id="principality-comparison-title">Dos logotipos.<br />¿En qué se parecen?</h3>
 			</div>
-			<p>La semejanza visual, por sí sola, no demuestra relación, pero en este caso, es muy clara la referencia.</p>
+			<p>Los dos diseños repiten formas triangulares. Uno tiene esquinas rectas y apunta hacia abajo. El otro tiene esquinas redondeadas y apunta hacia arriba.</p>
 		</div>
 		<div class="principality-comparison-grid">
 			{comparisonImages.map((image) => (
 				<figure class="principality-comparison-item">
 					<figcaption>{image.label}</figcaption>
 					<div class="principality-image-frame">
-						{image.src ? (
-							<img src={image.src} alt={image.alt} loading="lazy" />
-						) : (
-							<div class="principality-image-placeholder" role="img" aria-label={`Espacio para ${image.alt}`}>
-								<span>IMAGEN PENDIENTE</span>
-							</div>
-						)}
+						<img src={image.src} alt={image.alt} loading="lazy" />
 					</div>
 				</figure>
 			))}
 			<aside class="principality-comparison-note">
-				<span>NOTA DE ANÁLISIS</span>
-				<p>Esta comparación muchas veces nos parece increible, ¿cómo dejarían esto a la luz, así de reconocible?, no sabemos, pero al menos así podemos darnos cuenta de lo que pasa detrás de cámaras en las instalaciones de Principality, estamos trabajando en denunciar estos hechos.</p>
+				<span>NOTA DEL ARCHIVO</span>
+				<p>Para conocer la intención del diseño haría falta una fuente de sus creadores. El archivo solo recoge las imágenes que circularon por el servidor.</p>
 			</aside>
 		</div>
 	</div>
 
 	<div class="principality-post" aria-labelledby="principality-post-title">
-		<div class="principality-post-intro">
+		<div class="principality-comparison-intro">
 			<div>
 				<p class="principality-kicker"><span>04</span> / REGISTRO DE PUBLICACIÓN</p>
-				<h3 id="principality-post-title">Se mofan de la situación.</h3>
+				<h3 id="principality-post-title">La respuesta de la pegatina.</h3>
 			</div>
-			<p>Esta captura de la cuenta de Twitter de Principality muestra una burla sobre sus acusaciones de pedofilia rematada con una oferta de una pegatina. El tono burlesco hace que todo suene peor, saben que hay personas que sospechan sobre sus irregularidades.</p>
+			<p>En esta captura atribuida a @Principality_es se lee una pregunta y un ofrecimiento de una pegatina. Falta el resto del hilo para saber a quién respondían y por qué.</p>
 		</div>
 		<figure class="principality-post-figure">
-			{postScreenshot ? (
-				<img src={postScreenshot} alt="Captura de una publicación atribuida a @Principality_es con una pregunta sobre pedofilia y una oferta de pegatina." loading="lazy" />
-			) : (
-				<div class="principality-post-placeholder" role="img" aria-label="Espacio pendiente para la captura de la publicación">
-					<span>CAPTURA PENDIENTE</span>
-				</div>
-			)}
-			<figcaption>Captura aportada; con fecha del 17 de Diciembre, respondiendo a un usuario que les increpaba.</figcaption>
+			<img src={postScreenshot} width="377" height="222" alt="Captura de una publicación atribuida a @Principality_es con una pregunta sobre pedofilia y una oferta de pegatina." loading="lazy" />
+			<figcaption>Captura compartida en el servidor. Sin enlace a la publicación original.</figcaption>
 		</figure>
 	</div>
 </section>
