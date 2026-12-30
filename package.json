@@ -9,14 +9,20 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "test": "node --experimental-strip-types --test tests/spa.test.mjs",
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource/barlow-condensed": "^6.0.1",
     "@fontsource/dm-mono": "^6.0.0",
     "@fontsource/instrument-serif": "^6.0.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
     "gsap": "^3.15.1",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0"
   }
 }
